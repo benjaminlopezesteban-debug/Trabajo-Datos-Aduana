@@ -334,6 +334,10 @@ def auditar() -> tuple[list[dict], dict]:
         for ruta in sorted(carpeta.rglob("*.csv")):
             if ruta.name.startswith("_registro_"):
                 continue
+            # Los ensayos (p. ej. dataset_transformado_ensayo.csv) son salidas
+            # del prototipo de anexos, no tablas mensuales de una fuente cruda.
+            if "_ensayo" in ruta.stem:
+                continue
             rel = str(ruta.relative_to(PROCESSED))
             if rel not in esperados:
                 huerfanos_procesados.append(rel)
