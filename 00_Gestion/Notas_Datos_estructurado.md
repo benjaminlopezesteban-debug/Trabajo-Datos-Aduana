@@ -349,6 +349,56 @@ Los anexos que necesito son para el dus son :
 Formule con IA un script para poder transformar los codigos de los campos en las glosas que describe el anexo. Para mayor presición no mezclar transformación de datos numericos y con caracteres, generar bloques de código par cada transformación según el tipo de dato pertinente. 
 
 
+---
 
+## 10. Conciliación de fuentes y registros (2026-12-30)
+
+Se cerró la revisión de la capa de extracción con la evaluación espejo
+(`03_Scripts/Auditoria/300_evaluar_espejo.py`) y las siguientes decisiones:
+
+- **Registro completo:** se agregaron las 44 filas que faltaban en
+  `_registro_*.csv` para meses ya procesados de 2014–2015 (Export 15, Bultos
+  14, Docs 15). Los `archivo_origen`, columnas, filas y estados se tomaron del
+  crudo y del CSV procesado; todos los conteos coinciden con la evaluación
+  espejo.
+- **Duplicados eliminados (16 periodos):** se definió la fuente canónica y se
+  borraron los `.txt` no canónicos, conservando los `.rar` originales:
+  - Bultos 2006-01: se conservó `exportaciones-enero-2006-bultos/…Bultos.txt`;
+    se eliminó la copia idéntica que estaba bajo la carpeta de Documentos de
+    Transporte.
+  - Bultos 2019-10: se conservó la carpeta sin sufijo de recurso; se eliminó
+    la copia idéntica bajo `…-bultos__4c135c58`.
+  - Docs 2023-05: no era un duplicado real. El archivo rotulado
+    `Exportaciones junio mayo 2023…` contiene datos de **junio** (42.541 filas,
+    fechas de declaración de junio); se reetiquetó como Docs 2023-06 y su
+    carpeta se renombró a `exportaciones-junio-2023-documentos-de-transporte`.
+    El canónico de mayo es `Exportaciones mayo 2023…` (47.151 filas). Se
+    regeneraron los CSV de Docs 2023-05 y 2023-06 para corregir la salida de
+    2023-05, que antes contenía el archivo de junio.
+  - Import 2007 (12 meses): se conservó la versión por partes
+    (`*-2007-importaciones`, catálogo `15fa27c6`, publicada en 2017), que es
+    superconjunto en filas y mantiene `NUM_UNICO_IMPORTADOR` estable entre
+    meses. Se eliminaron los `.txt` de la versión de archivo único
+    (`importaciones-*-2007`, catálogo `1f9a9532`, 2026), que además renumera el
+    importador por mes y omite algunas filas. Los `.rar` de ambas versiones
+    siguen en `02_Datos/raw`.
+  - Import 2017-02: el supuesto duplicado de la carpeta 2009 era en realidad
+    `Import 2009-02` con nombre equivocado (`Feb 2017- Importaciones.txt`). Se
+    renombró a `Feb 2009- Importaciones.txt`; queda un único archivo canónico
+    para 2017-02.
+- **Ausencia consciente de fuente cruda:** la única brecha real del rango es
+  **Docs 2006-01**. El comprimido oficial
+  `exportaciones-enero-2006-documentos-de-transporte.rar` contiene un archivo
+  con el nombre de Documentos de Transporte pero con el mismo contenido
+  (SHA-256 idéntico) que Bultos 2006-01; no existe fuente de Docs para ese
+  mes. Se omite explícitamente y no se inventa una salida.
+- **Ensayo del diccionario:** `Export/2026/dataset_transformado.csv` se
+  renombró a `Export/2026/dataset_transformado_ensayo.csv`. No es una tabla
+  mensual de fuente cruda y la auditoría lo excluye de huérfanos.
+
+Resultado de la evaluación espejo posterior: 0 duplicados, 0 inconsistencias de
+registro, 0 diferencias de esquema o filas, 0 archivos procesados huérfanos y 0
+crudos sin clasificar. El detalle queda en
+`02_Datos/processed/ServNacAduan/_evaluacion_espejo.{csv,md}`.
 
 

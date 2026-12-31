@@ -59,12 +59,18 @@ En paralelo:
 
 **Estado observado del procesamiento (2026-12-30, datos locales):** exportaciones,
 bultos y documentos de transporte tienen CSV procesados de 2003 a 2026-06
-(282, 282 y 280 archivos); los `.txt` crudos llegan a 2026-08. Importaciones
+(282, 282 y 281 archivos); los `.txt` crudos llegan a 2026-08. Importaciones
 solo tiene 2003–2005 (layout antiguo) y 2006-01 (layout moderno), 37 CSV; faltan
-246 meses. La evaluación espejo no encontró diferencias de esquema ni de filas
-entre los CSV existentes y sus registros, pero sí 44 meses con CSV procesado
-(2014–2015) sin fila en `_registro_*`, además de fuentes `.txt` duplicadas.
-El detalle está en `02_Datos/processed/ServNacAduan/_evaluacion_espejo.md`.
+247 meses. La evaluación espejo no encuentra diferencias de esquema ni de filas
+entre los CSV existentes y sus registros, y ya no reporta duplicados ni
+inconsistencias de registro: se completaron las 44 filas de 2014–2015 que
+faltaban, se resolvieron los 16 periodos con fuente duplicada y se recuperaron
+fuentes mal etiquetadas (Docs 2023-06 e Import 2009-02). La única fuente cruda
+ausente es Docs 2006-01 (el comprimido oficial trae una copia de Bultos); se
+omite de forma consciente y queda documentada. El ensayo del diccionario quedó
+como `Export/2026/dataset_transformado_ensayo.csv`. El detalle está en
+`02_Datos/processed/ServNacAduan/_evaluacion_espejo.md` y en
+`00_Gestion/Notas_Datos_estructurado.md`.
 
 ## Estructura
 

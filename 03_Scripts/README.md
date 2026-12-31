@@ -446,9 +446,10 @@ nombre de archivo, porque hay `.txt` homónimos en carpetas de años distintos).
 python3 03_Scripts/Auditoria/300_evaluar_espejo.py
 ```
 
-No regenera ni modifica ningún archivo de datos. Un resultado de una corrida
-anterior se conserva en `_evaluacion_espejo.md`; el resumen observado al
-2026-12-30 está en §10.3.
+No regenera ni modifica ningún archivo de datos. Los archivos `*_ensayo.csv`
+(salidas del prototipo de anexos) no se auditan como tablas mensuales. El
+resultado de la corrida anterior se conserva en `_evaluacion_espejo.md`; el
+resumen observado al 2026-12-30 está en §10.1.
 
 ---
 
@@ -529,30 +530,41 @@ Instantánea de los datos locales; no se versiona en Git:
 | Tipo | `.txt` crudos | CSV procesados | Años con salida | Meses sin CSV |
 |---|---:|---:|---|---|
 | Export | 284 | 282 | 2003-2026 | 2026-07 y 2026-08 |
-| Bultos | 286 | 282 | 2003-2026 | 2026-07 y 2026-08 |
-| Docs | 283 | 280 | 2003-2026 | 2026-07 y 2026-08 |
-| Import | 296 | 37 | 2003-2006 | 246 meses: 2006-02..2009-01 y 2009-03..2026-08 |
+| Bultos | 284 | 282 | 2003-2026 | 2026-07 y 2026-08 |
+| Docs | 283 | 281 | 2003-2026 | 2026-07 y 2026-08 |
+| Import | 284 | 37 | 2003-2006 | 247 meses: 2006-02..2026-08 |
 
 Import solo tiene procesados 2003-2005 (layout antiguo) y 2006-01 (layout
 moderno); el resto de la serie moderna está pendiente. Los `.txt` crudos llegan
-a 2026-08 para todos los tipos. Faltan fuentes crudas para Docs 2006-01 y
-2023-06, e Import 2009-02.
+a 2026-08 para todos los tipos. La única fuente cruda ausente en el rango es
+Docs 2006-01: el comprimido oficial de ese mes contiene una copia idéntica del
+archivo de Bultos, no de Documentos de Transporte; se omite de forma consciente
+y queda documentado en `00_Gestion/Notas_Datos_estructurado.md`.
 
-### 10.2 Inconsistencias detectadas por la evaluación espejo
+### 10.2 Correcciones aplicadas a la conciliación (2026-12-30)
 
-- **Registros incompletos:** 44 meses con CSV procesado no tienen fila en
-  `_registro_*` (Export 15, Bultos 14 y Docs 15, todos de 2014–2015). Los CSV
-  existen y su esquema coincide; lo que falta es la fila de registro.
-- **Conteos consistentes:** en los meses registrados, las filas del CSV
-  coinciden con las declaradas en el registro y no hay cabeceras de esquema
-  distintas.
-- **Fuentes duplicadas:** hay dos `.txt` del mismo tipo/año/mes en Bultos
-  2006-01, Bultos 2019-10, Docs 2023-05 y en todos los meses de Import 2007
-  (12 meses) más Import 2017-02. En total 16 periodos con más de una fuente.
-  El mes de Import puede tener varias copias del mismo dato; conviene definir
-  cuál es la fuente canónica antes de procesar.
-- **Posible archivo residual:** `Export/2026/dataset_transformado.csv` es la
-  salida del prototipo de anexos y no corresponde a una fuente mensual.
+- **Registros completados:** se agregaron las 44 filas faltantes de 2014–2015
+  (Export 15, Bultos 14, Docs 15). Ahora todos los CSV procesados tienen su
+  fila de registro y los conteos de filas coinciden.
+- **Duplicados resueltos:** se eliminaron los 16 duplicados detectados. En
+  Bultos 2006-01 y 2019-10 se conservó la copia canónica en su carpeta de
+  Bultos y se borró la copia idéntica mal etiquetada o duplicada. Para Import
+  2007 se conservó la versión por partes (`*-2007-importaciones`, conjunto
+  `15fa27c6`, publicada en 2017, con más filas y `NUM_UNICO_IMPORTADOR`
+  estable entre meses) y se borraron los `.txt` de la versión de archivo
+  único (`importaciones-*-2007`, conjunto `1f9a9532`, 2026), manteniendo los
+  `.rar` como respaldo.
+- **Archivos mal etiquetados recuperados:** `Docs 2023-06` correspondía al
+  `.txt` `Exportaciones junio mayo 2023…` (su contenido es de junio); se
+  renombró a `Exportaciones junio 2023…` y se regeneraron los CSV de Docs
+  2023-05 (canónico de mayo, 47.151 filas) y 2023-06 (42.541 filas). `Import
+  2009-02` estaba dentro de la carpeta de 2009 con el nombre `Feb 2017…`; se
+  renombró a `Feb 2009- Importaciones.txt`. Con esto quedan 0 duplicados.
+- **Ensayo identificado:** `Export/2026/dataset_transformado.csv` se renombró a
+  `dataset_transformado_ensayo.csv`; la auditoría ya no lo trata como huérfano.
+
+La evaluación espejo final no reporta duplicados, inconsistencias de registro,
+diferencias de esquema/filas ni archivos huérfanos o crudos sin clasificar.
 
 ### 10.3 El layout de importaciones no es estable
 
