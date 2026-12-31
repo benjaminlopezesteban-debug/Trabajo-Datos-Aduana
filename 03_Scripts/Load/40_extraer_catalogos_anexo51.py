@@ -10,7 +10,7 @@ y usarlos como tablas de referencia contra los campos codificados del microdato.
 Requiere pdftotext (paquete poppler-utils) y openpyxl.
 
 Salida: 02_Datos/external/aduanas/catalogos/cat_<nombre>.csv y cat_<nombre>.xlsx
-Uso:    python3 03_Scripts/Load/extraer_catalogos_anexo51.py
+Uso:    python3 03_Scripts/Load/40_extraer_catalogos_anexo51.py
 ===============================================================================
 """
 import csv

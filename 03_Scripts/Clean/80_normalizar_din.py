@@ -17,7 +17,7 @@ SELECCIÓN DE CAMPOS
     intactas en 02_Datos/raw.
 
 Salida: 02_Datos/processed/ServNacAduan/Import/<año>/
-Uso:    python3 03_Scripts/Clean/normalizar_din.py [--anio 2026] [--rehacer]
+Uso:    python3 03_Scripts/Clean/80_normalizar_din.py [--anio 2026] [--rehacer]
 ===============================================================================
 """
 import comun

@@ -15,7 +15,7 @@ CUIDADO CON 'nave'
     casos). Filtrar por vía antes de analizar naves.
 
 Salida: 02_Datos/processed/ServNacAduan/Docs/<año>/
-Uso:    python3 03_Scripts/Clean/normalizar_doctransp.py [--anio 2026] [--rehacer]
+Uso:    python3 03_Scripts/Clean/70_normalizar_doctransp.py [--anio 2026] [--rehacer]
 ===============================================================================
 """
 import re

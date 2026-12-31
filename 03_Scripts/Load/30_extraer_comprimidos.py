@@ -27,9 +27,11 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 # Busqueda
-CARPETA_ORIGEN = "/home/benja/Archivo.Personal/03_Proyectos/Actividades_Proyectos/Chile-Brasil_LogisticaYComercio/02_Datos/raw/SerNacAduanas"
+RAIZ = Path(__file__).resolve().parents[2]
+CARPETA_ORIGEN = str(RAIZ / "02_Datos" / "raw" / "SerNacAduanas")
 # Patrón de volumen multiparte: nombre.partNN.rar
 RE_MULTIPARTE = re.compile(r"^(.*)\.part(\d+)\.rar$", re.IGNORECASE)
 

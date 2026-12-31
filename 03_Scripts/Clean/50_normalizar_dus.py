@@ -21,7 +21,7 @@ SELECCIÓN DE CAMPOS
     P8 estacionalidad
 
 Salida: 02_Datos/processed/ServNacAduan/Export/<año>/
-Uso:    python3 03_Scripts/Clean/normalizar_dus.py [--anio 2026] [--rehacer]
+Uso:    python3 03_Scripts/Clean/50_normalizar_dus.py [--anio 2026] [--rehacer]
 ===============================================================================
 """
 import comun

@@ -13,7 +13,7 @@ df_comunas = hub.load_polars("comunas")
 diccionario_comunas = dict(zip(df_comunas["nombre_comuna"], df_comunas["codigo_comuna"]))
 
 # Define la ruta del archivo JSON donde se guardarán las comunas
-ruta = Path("comunas.json")
+ruta = Path(__file__).with_name("comunas.json")
 
 #Crea el archivo json para las comunas
 with open(ruta, "w", encoding="utf-8") as f:

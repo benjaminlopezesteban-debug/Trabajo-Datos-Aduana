@@ -19,7 +19,7 @@ manifiesto de descargas previas, con el tamaño declarado por el portal, o, si
 el portal no declara tamaño, si tiene firma de archivo comprimido válida).
 
 Uso:
-    python3 03_Scripts/descargar_aduanas_conciliado.py --help
+    python3 03_Scripts/Load/20_descargar_aduanas_conciliado.py --help
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ from typing import Any, Callable # Para tipado de funciones y variables
 # BLOQUE 0 — Configuración
 # ============================================================
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]
 BASE_DATOS = RAIZ / "02_Datos"
 DESTINO = BASE_DATOS / "raw" / "SerNacAduanas"
 REGISTRO = DESTINO / "_descarga_aduanas.log"

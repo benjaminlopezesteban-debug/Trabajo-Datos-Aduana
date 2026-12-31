@@ -26,11 +26,19 @@ SOBRESCRITURA
 
 Salida: 02_Datos/processed/ServNacAduan/Import/<año>/  (mismo destino que el
         layout moderno: la serie queda unificada, distinguible por layout_columnas)
-Uso:    python3 03_Scripts/Clean/normalizar_din_antiguo.py [--anio 2003]
+Uso:    python3 03_Scripts/Clean/90_normalizar_din_antiguo.py [--anio 2003]
 ===============================================================================
 """
+from importlib import import_module
+
 import comun
-from normalizar_din import CAMPOS, ESQUEMA, post
+
+# El normalizador moderno lleva prefijo numérico (80_normalizar_din.py), por
+# lo que se carga dinámicamente para reutilizar su mapa de campos y esquema.
+_normalizar_din = import_module("80_normalizar_din")
+CAMPOS = _normalizar_din.CAMPOS
+ESQUEMA = _normalizar_din.ESQUEMA
+post = _normalizar_din.post
 
 if __name__ == "__main__":
     comun.ejecutar({

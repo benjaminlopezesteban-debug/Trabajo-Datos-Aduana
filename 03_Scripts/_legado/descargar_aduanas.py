@@ -45,15 +45,9 @@ from typing import Any
 # BLOQUE 0 — Configuración
 # ============================================================
 
-HOME = Path.home()
-DESTINO = (
-    HOME / "Archivo.Personal" / "03_Proyectos" / "Actividades_Proyectos"
-    / "Chile-Brasil_LogisticaYComercio" / "02_Datos" / "raw" / "SerNacAduanas"
-)
-LOG_DIR = (
-    HOME / "Archivo.Personal" / "03_Proyectos" / "Actividades_Proyectos"
-    / "Chile-Brasil_LogisticaYComercio" / "logs"
-)
+RAIZ = Path(__file__).resolve().parents[2]
+DESTINO = RAIZ / "02_Datos" / "raw" / "SerNacAduanas"
+LOG_DIR = RAIZ / "logs"
 LOG_FILE = LOG_DIR / "descarga_aduanas.log"
 
 API = "https://datos.gob.cl/api/3/action/package_search"

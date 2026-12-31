@@ -1,7 +1,35 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+TRANSFORM - Decodifica códigos del microdato con los catálogos del Anexo 51.
+
+Reemplaza en un CSV ya normalizado los códigos de Aduanas por sus glosas,
+usando los catálogos de `02_Datos/external/aduanas/catalogos/` a través de
+`diccionario_anexos_dus.py`. Informa cobertura, vacíos, valores no parseables
+y códigos huérfanos por columna.
+
+Uso:
+    python3 03_Scripts/Transform/100_normalizar_anexos.py --entrada <csv>
+    python3 03_Scripts/Transform/100_normalizar_anexos.py --entrada <csv> --salida <csv>
+
+Si no se indica --salida, escribe junto al archivo de entrada con el sufijo
+`_anexos.csv` (no sobrescribe el archivo procesado original).
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
 import pandas as pd
+
 from diccionario_anexos_dus import (
-    REGION_ORIGEN, ADUANA, TIPO_OPERACION,
-    COMUNA_OPERADOR, VIA_TRANSPORTE, TIPO_CARGA,
+    ADUANA,
+    COMUNA_OPERADOR,
+    REGION_ORIGEN,
+    TIPO_CARGA,
+    TIPO_OPERACION,
+    VIA_TRANSPORTE,
 )
 
 # --- Separación por responsabilidad ---
@@ -16,11 +44,6 @@ DICCIONARIOS_NUMERICOS = {
 DICCIONARIOS_CARACTER = {
     "tipo_carga": TIPO_CARGA,
 }
-
-df = pd.read_csv(
-    '/home/benja/Archivo.Personal/03_Proyectos/Actividades_Proyectos/Chile-Brasil_LogisticaYComercio/02_Datos/processed/ServNacAduan/Export/2026/exportacion_2026_01_enero.csv',
-    dtype={c: str for c in {**DICCIONARIOS_NUMERICOS, **DICCIONARIOS_CARACTER}},
-)
 
 
 def _norm_num(valor):
@@ -63,7 +86,7 @@ def aplicar_mapeo_numerico(df, col, dic):
     n_vac  = int(vacio_mask.sum())
     n_np   = int(noparse_mask.sum())
     n_hu   = int(huerfano_mask.sum())
-    cob    = 100 * glosa.notna().sum() / len(df)
+    cob    = 100 * glosa.notna().sum() / len(df) if len(df) else 0.0
 
     print(f"[{col}] cobertura: {cob:.2f}% | vacíos: {n_vac} | no parseables: {n_np} | huérfanos: {n_hu}")
     if n_np:
@@ -73,9 +96,6 @@ def aplicar_mapeo_numerico(df, col, dic):
 
     df[col] = glosa
 
-
-for col, dic in DICCIONARIOS_NUMERICOS.items():
-    aplicar_mapeo_numerico(df, col, dic)
 
 def _norm_char(valor):
     """'f'->'F' ; ' F '->'F' ; ''/NaN->None"""
@@ -101,7 +121,7 @@ def aplicar_mapeo_caracter(df, col, dic):
 
     n_vac = int(vacio_mask.sum())
     n_hu  = int(huerfano_mask.sum())
-    cob   = 100 * glosa.notna().sum() / len(df)
+    cob   = 100 * glosa.notna().sum() / len(df) if len(df) else 0.0
 
     print(f"[{col}] cobertura: {cob:.2f}% | vacíos: {n_vac} | huérfanos: {n_hu}")
     if n_hu:
@@ -110,11 +130,40 @@ def aplicar_mapeo_caracter(df, col, dic):
     df[col] = glosa
 
 
-for col, dic in DICCIONARIOS_CARACTER.items():
-    aplicar_mapeo_caracter(df, col, dic)    
+def transformar(entrada: Path, salida: Path) -> None:
+    columnas = list(DICCIONARIOS_NUMERICOS) + list(DICCIONARIOS_CARACTER)
+    df = pd.read_csv(entrada, dtype={c: str for c in columnas})
 
-df.to_csv(
-    '/home/benja/Archivo.Personal/03_Proyectos/Actividades_Proyectos/Chile-Brasil_LogisticaYComercio/02_Datos/processed/ServNacAduan/Export/2026/dataset_transformado.csv',
-    index=False,
-    encoding="utf-8-sig",
-)
+    for col, dic in DICCIONARIOS_NUMERICOS.items():
+        if col in df.columns:
+            aplicar_mapeo_numerico(df, col, dic)
+        else:
+            print(f"[{col}] no está en el CSV; se omite")
+
+    for col, dic in DICCIONARIOS_CARACTER.items():
+        if col in df.columns:
+            aplicar_mapeo_caracter(df, col, dic)
+        else:
+            print(f"[{col}] no está en el CSV; se omite")
+
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(salida, index=False, encoding="utf-8-sig")
+    print(f"\nSalida: {salida}")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(
+        description="Decodifica códigos de Aduanas a glosas con los catálogos del Anexo 51")
+    ap.add_argument("--entrada", required=True, type=Path,
+                    help="CSV normalizado de entrada")
+    ap.add_argument("--salida", type=Path, default=None,
+                    help="CSV de salida (por defecto <entrada>_anexos.csv)")
+    args = ap.parse_args()
+
+    entrada = args.entrada
+    salida = args.salida or entrada.with_name(f"{entrada.stem}_anexos.csv")
+    transformar(entrada, salida)
+
+
+if __name__ == "__main__":
+    main()

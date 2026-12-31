@@ -1,5 +1,14 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+LOAD - Consulta el catálogo de Aduanas en datos.gob.cl (API CKAN).
+
+Genera un inventario auditable de los recursos .rar publicados por el Servicio
+Nacional de Aduanas. Uso: python3 03_Scripts/Load/10_consulta_aduanas.py
+"""
 import json
 from collections import Counter
+from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
@@ -7,6 +16,7 @@ import requests
 # ----------------------------------------------------------------------
 # Configuración
 # ----------------------------------------------------------------------
+RAIZ = Path(__file__).resolve().parents[2]
 API_URL = "https://datos.gob.cl/api/3/action/package_search"
 
 TERMINO_BUSQUEDA = "Aduanas"
@@ -14,7 +24,7 @@ FILTRO_ORGANIZACION = "aduana"   # None para no filtrar por organización, dado 
 EXTENSION_OBJETIVO = "rar"
 FILAS_POR_PAGINA = 100
 CONSULTAR_TAMANO_REMOTO = True   # si CKAN no informa el tamaño, intenta un HEAD
-ARCHIVO_SALIDA = "aduanas_rar_reducido.json"
+ARCHIVO_SALIDA = RAIZ / "02_Datos" / "raw" / "SerNacAduanas" / "_aduanas_rar_reducido.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (analisis-datos)"}
 
 
@@ -162,6 +172,7 @@ def consultar_aduanas():
                 "rar_sin_tamano_conocido": rar_sin_tamano,
             }
 
+        ARCHIVO_SALIDA.parent.mkdir(parents=True, exist_ok=True)
         with open(ARCHIVO_SALIDA, "w", encoding="utf-8") as archivo:
             json.dump(
                 {"resumen": resumen, "conjuntos": reducido},

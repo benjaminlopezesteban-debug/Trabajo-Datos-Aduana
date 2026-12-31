@@ -14,7 +14,7 @@ LIMITACIÓN CONOCIDA
     tabla de tipo de bulto del Anexo 51-23, que Aduanas no publica.
 
 Salida: 02_Datos/processed/ServNacAduan/Bultos/<año>/
-Uso:    python3 03_Scripts/Clean/normalizar_bultos.py [--anio 2026] [--rehacer]
+Uso:    python3 03_Scripts/Clean/60_normalizar_bultos.py [--anio 2026] [--rehacer]
 ===============================================================================
 """
 import comun
