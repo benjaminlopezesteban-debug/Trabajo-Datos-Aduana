@@ -1,0 +1,19 @@
+# Datos: no se versionan (volumen y confidencialidad del encargo)
+02_Datos/**
+!02_Datos/**/
+!02_Datos/**/.gitkeep
+
+# Archivos temporales de ofimática
+~$*
+.~lock.*#
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Entorno local y logs de ejecución
+.vscode/
+logs/
